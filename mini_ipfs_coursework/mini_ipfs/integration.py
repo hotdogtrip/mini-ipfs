@@ -1,4 +1,4 @@
-"""Запуск на компьютере пользователя: python integration.py"""
+"Запуск на компьютере пользователя: python integration.py"
 
 import json
 import os
@@ -41,7 +41,7 @@ def main():
     wait_ready(NODE2)
     with TemporaryDirectory() as folder:
         path = Path(folder) / "original.bin"
-        original = os.urandom(150_000)  # Три чанка, новый CID для каждого запуска.
+        original = os.urandom(150_000)  
         path.write_bytes(original)
         key = upload(path)
         print("Файл загружен на первую ноду. CID:", key)
