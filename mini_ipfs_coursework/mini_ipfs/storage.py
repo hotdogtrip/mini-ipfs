@@ -1,11 +1,11 @@
-"""Как файл превращается в блоки и обратно. Здесь нет HTTP и Docker."""
+"Как файл превращается в блоки и обратно"
 
 import hashlib
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-CHUNK_SIZE = 64 * 1024  # 64 КиБ
+CHUNK_SIZE = 64 * 1024  
 
 
 def split_chunks(data, size=CHUNK_SIZE):
@@ -21,7 +21,6 @@ def save_object(folder, data):
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / key
     if not target.exists():
-        # При двух одновременных запросах читатель увидит только готовый файл.
         with NamedTemporaryFile(dir=folder, delete=False) as temp:
             temp.write(data)
         Path(temp.name).replace(target)
