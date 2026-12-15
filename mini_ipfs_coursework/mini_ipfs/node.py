@@ -22,7 +22,7 @@ def local_object(kind, key):
 
 
 def get_object(kind, key):
-    """Сначала ищем у себя, при промахе берём у напарника и сохраняем."""
+    "Сначала ищем у себя, при промахе берём у напарника и сохраняем."
     path = ROOT / kind / key
     if path.is_file():
         return path.read_bytes()
